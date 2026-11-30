@@ -1,1 +1,243 @@
 
+!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SWIFTBUY - Online Marketplace</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f7fa;
+    color: #171717;
+}
+
+header {
+    background: #111827;
+    color: white;
+    padding: 20px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #38bdf8;
+}
+
+.search {
+    width: 100%;
+    padding: 13px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 6px;
+}
+
+nav {
+    background: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #111827;
+    font-weight: bold;
+}
+
+.banner {
+    background: #172554;
+    color: white;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.banner h1 {
+    font-size: 30px;
+}
+
+.banner button {
+    background: #38bdf8;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+h2 {
+    margin: 20px;
+}
+
+.categories {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 15px;
+}
+
+.category {
+    background: white;
+    padding: 20px;
+    min-width: 110px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    padding: 15px;
+}
+
+.product {
+    background: white;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.product img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    background: #eee;
+}
+
+.price {
+    color: #0284c7;
+    font-weight: bold;
+}
+
+.product button {
+    width: 100%;
+    padding: 10px;
+    background: #111827;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+footer {
+    background: #111827;
+    color: white;
+    padding: 25px;
+    text-align: center;
+    margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">SWIFTBUY</div>
+    <p>Your World. Your Marketplace.</p>
+
+    <input class="search" id="search"
+    type="text" placeholder="Search for products...">
+</header>
+
+<nav>
+    <a href="#">Home</a>
+    <a href="#categories">Categories</a>
+    <a href="#products">Products</a>
+    <a href="#sell">Sell on SwiftBuy</a>
+    <a href="#cart">Cart (<span id="cart">0</span>)</a>
+</nav>
+
+<section class="banner">
+    <h1>Welcome to SWIFTBUY</h1>
+    <p>Discover amazing products at great prices.</p>
+    <button onclick="document.getElementById('products').scrollIntoView()">
+        Shop Now
+    </button>
+</section>
+
+<h2 id="categories">Shop by Categories</h2>
+
+<section class="categories">
+    <div class="category">📱<br>Electronics</div>
+    <div class="category">👕<br>Fashion</div>
+    <div class="category">👟<br>Shoes</div>
+    <div class="category">💄<br>Beauty</div>
+    <div class="category">🏠<br>Home</div>
+    <div class="category">🛒<br>Groceries</div>
+</section>
+
+<h2 id="products">Featured Products</h2>
+
+<section class="products" id="productList">
+
+    <div class="product">
+        <img src="https://placehold.co/300x200?text=Smartphone">
+        <h3>Smartphone</h3>
+        <p class="price">₦150,000</p>
+        <button onclick="addCart()">Add to Cart</button>
+    </div>
+
+    <div class="product">
+        <img src="https://placehold.co/300x200?text=Fashion">
+        <h3>Fashion Top</h3>
+        <p class="price">₦8,000</p>
+        <button onclick="addCart()">Add to Cart</button>
+    </div>
+
+    <div class="product">
+        <img src="https://placehold.co/300x200?text=Shoes">
+        <h3>Designer Shoes</h3>
+        <p class="price">₦25,000</p>
+        <button onclick="addCart()">Add to Cart</button>
+    </div>
+
+    <div class="product">
+        <img src="https://placehold.co/300x200?text=Watch">
+        <h3>Wrist Watch</h3>
+        <p class="price">₦12,000</p>
+        <button onclick="addCart()">Add to Cart</button>
+    </div>
+
+</section>
+
+<section id="sell" style="text-align:center;padding:25px;">
+    <h2>Become a Seller on SWIFTBUY</h2>
+    <p>Join our marketplace and reach more customers.</p>
+    <button onclick="alert('Seller registration coming soon!')">
+        Become a Seller
+    </button>
+</section>
+
+<footer>
+    <h2>SWIFTBUY</h2>
+    <p>Your World. Your Marketplace.</p>
+    <p>© 2026 SWIFTBUY. All rights reserved.</p>
+</footer>
+
+<script>
+let cartCount = 0;
+
+function addCart() {
+    cartCount++;
+    document.getElementById("cart").textContent = cartCount;
+}
+
+document.getElementById("search").addEventListener("input", function() {
+    let search = this.value.toLowerCase();
+
+    document.querySelectorAll(".product").forEach(function(product) {
+        product.style.display =
+            product.textContent.toLowerCase().includes(search)
+            ? "block" : "none";
+    });
+});
+</script>
+
+</body>
+  </html>
